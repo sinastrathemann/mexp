@@ -740,6 +740,27 @@ legend {
   color: #b42318;
 }
 /* Abgemeldete Teilnehmende in der Teilnehmerliste rot hervorheben */
+/* Bestätigung nach Eventanfrage (Runde 8) */
+.request-confirmation {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  border-left: 4px solid #12b76a;
+}
+.request-confirmation-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #12b76a;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* Teilnehmerliste (Runde 7): Scrollbereich mit sichtbarem Scrollbalken,
    feste Kopfzeile und feste Spalten # + Name */
 .participant-table-scroll {

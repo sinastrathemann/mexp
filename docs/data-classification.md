@@ -29,3 +29,8 @@
 - HR-Datenquelle verbindlich festlegen (Phase 0)
 - Verzeichnis der Verarbeitungstätigkeiten gemeinsam mit DSB erstellen
 - Retention-Perioden pro Entität mit HR/Legal abstimmen
+
+## Mailversand (Runde 8)
+
+- Ausgehende Mails (Microsoft Graph, Absender-Postfach) enthalten Vorname, Eventtitel, Termin, Ort und ggf. Text des Event-Teams; Empfänger nur aus `MAIL_ALLOWED_DOMAINS` (Standard mindsquare.de). Einstufung: intern.
+- Mail-Protokoll (`mail-log`, max. 2000 Einträge) speichert Empfänger, Betreff, Status, Fehler – keinen Mailtext. Details: docs/mail-integration.md.

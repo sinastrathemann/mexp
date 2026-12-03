@@ -26,6 +26,7 @@ import { TaskChecklist } from "../events/task-checklist";
 import { TenderPanel } from "../events/tender-panel";
 import { ToolsCard } from "../events/tools-card";
 import type { EventDto, EventStatus, ParticipationDto } from "../events/types";
+import { EventMailPanel } from "../mail/event-mail-panel";
 
 export default function EventDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -352,6 +353,8 @@ export default function EventDetailPage() {
 
       {!isProject && <RegistrationFormPanel event={event} />}
       {!isProject && <ParticipantsPanel event={event} />}
+      {/* Runde 8: Mails an Teilnehmende (Terminupdate, Reminder) – nur Team */}
+      {!isProject && canManage && <EventMailPanel event={event} />}
       <TenderPanel event={event} />
       <DocumentsPanel event={event} />
       {!isProject && <FeedbackPanel event={event} />}

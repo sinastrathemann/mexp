@@ -29,6 +29,9 @@ import { type Context, Hono } from "hono";
 import { z } from "zod";
 import { events, audit, env, participations } from "../deps.js";
 import { persistentMap } from "../dev-persistence.js";
+import { mailPromoted, mailRegistration, mailWithdrawn, toMailEvent } from "../mail/event-mails.js";
+import { listMailLog, mailStatus, queueMail } from "../mail/mail-service.js";
+import { eventMessageMail } from "../mail/mail-templates.js";
 import { buildOneNoteImportedEvents, isOneNoteEventId } from "../onenote-import.js";
 import {
   type ExportParticipant,
@@ -53,6 +56,26 @@ const eventTypeSchema = z.enum(EVENT_TYPES);
 const eventVisibilitySchema = z.enum(EVENT_VISIBILITIES);
 const eventStatusSchema = z.enum(EVENT_STATUSES);
 const isoDateSchema = z.string().datetime({ offset: true });
+
+// Runde 8: Kalenderdatei für Bestätigungsmails (null ohne Termin)
+function icsForEvent(evt: Record<string, unknown>): string | null {
+  if (typeof evt.startAt !== "string" || typeof evt.endAt !== "string") return null;
+  return buildIcs({
+    id: String(evt.id),
+    title: String(evt.title ?? "mEXP Event"),
+    description: String(evt.description ?? ""),
+    location:
+      String(evt.location ?? "") +
+      (evt.locationDetails ? `\n\n${String(evt.locationDetails)}` : ""),
+    startAt: evt.startAt,
+    endAt: evt.endAt,
+    allDay: evt.timeTbd === true,
+  });
+}
+function mergedDevEvent(id: string): Record<string, unknown> | null {
+  const base = findDevBaseEvent(id);
+  return base ? (applyOverride(base) as Record<string, unknown>) : null;
+}
 
 // Runde 7: Beginn und Ende nur gemeinsam setzen oder gemeinsam leeren.
 function datePairOk(v: {
@@ -1461,6 +1484,22 @@ eventRoutes.post("/:id/register", async (c) => {
     });
     devLiveParticipantsStore.set(id, filtered);
 
+    // Runde 8: Bestätigungsmail (Anmeldung / Warteliste / nicht dabei)
+    const evtForMail = mergedDevEvent(id);
+    if (
+      evtForMail &&
+      (status === "registered" || status === "waitlisted" || status === "declined")
+    ) {
+      mailRegistration(
+        toMailEvent(evtForMail),
+        { email: profile.email, name: profile.name },
+        status,
+        waitlistPosition,
+        icsForEvent(evtForMail),
+        actorId,
+      );
+    }
+
     return c.json(
       {
         participation: {
@@ -1510,6 +1549,15 @@ eventRoutes.post("/:id/withdraw", async (c) => {
       ...devParticipationOverrideStore.get(own.id),
       ...patch,
     });
+    // Runde 8: Abmeldebestätigung
+    const evtForMail = mergedDevEvent(id);
+    if (evtForMail) {
+      mailWithdrawn(
+        toMailEvent(evtForMail),
+        { email: own.userEmail, name: own.userDisplayName },
+        actorId,
+      );
+    }
     return c.json({ participation: { ...own, ...patch } });
   }
   const participation = await withdrawFromEvent({ eventId: id, userId: actorId }, actorId, {
@@ -1639,6 +1687,16 @@ eventRoutes.post(
         }
       }
       const participation = { ...next, status: "registered", waitlistPosition: null };
+      // Runde 8: Nachrück-Mail mit Kalenderdatei
+      const evtForMail = mergedDevEvent(id);
+      if (evtForMail) {
+        mailPromoted(
+          toMailEvent(evtForMail),
+          { email: next.userEmail, name: next.userDisplayName },
+          icsForEvent(evtForMail),
+          actorId,
+        );
+      }
       return c.json({ participation });
     }
 
@@ -1819,5 +1877,56 @@ eventRoutes.post(
       audit,
     });
     return c.json({ participation });
+  },
+);
+
+// ─── Runde 8: Nachrichten des Teams an Teilnehmende (Terminupdate, Reminder …) ───
+const eventMessageSchema = z.object({
+  subject: z.string().trim().min(1).max(200),
+  text: z.string().trim().min(1).max(10000),
+  audience: z.enum(["registered", "registered_and_waitlist"]).default("registered"),
+});
+
+// Protokoll der Mails zu diesem Event (nur Team)
+eventRoutes.get("/:id/mails", requireMexpRole(...WRITE_ROLES), (c) =>
+  c.json({ mails: listMailLog({ eventId: c.req.param("id"), limit: 100 }), status: mailStatus() }),
+);
+
+// Jede Person bekommt eine eigene Mail (keine sichtbaren Mit-Empfänger).
+eventRoutes.post(
+  "/:id/mails",
+  requireMexpRole(...WRITE_ROLES),
+  zValidator("json", eventMessageSchema),
+  (c) => {
+    if (env.DATABASE_URL) {
+      return c.json({ error: { code: "NOT_IMPLEMENTED", message: "Nur im Datei-Modus" } }, 501);
+    }
+    const id = c.req.param("id");
+    const evt = mergedDevEvent(id);
+    if (!evt || evt._deleted === true) {
+      return c.json({ error: { code: "NOT_FOUND", message: "Event nicht gefunden" } }, 404);
+    }
+    const { subject, text, audience } = c.req.valid("json");
+    const statuses =
+      audience === "registered_and_waitlist" ? ["registered", "waitlisted"] : ["registered"];
+    const recipients = getDevParticipants(id).filter((p) => statuses.includes(p.status));
+    if (recipients.length === 0) {
+      return c.json(
+        { error: { code: "NO_RECIPIENTS", message: "Es gibt keine passenden Teilnehmenden." } },
+        400,
+      );
+    }
+    const actorId = getHubUser(c).id;
+    const info = toMailEvent(evt);
+    const entries = recipients.map((p) =>
+      queueMail({
+        kind: "event_message",
+        to: [p.userEmail],
+        ...eventMessageMail(info, subject, text),
+        eventId: id,
+        triggeredBy: actorId,
+      }),
+    );
+    return c.json({ count: entries.length, status: mailStatus() }, 201);
   },
 );

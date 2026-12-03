@@ -114,7 +114,8 @@
     "noUsers": "Keine Mitarbeitenden gefunden.",
     "noUsersWithRoles": "Noch keine zusätzlichen Berechtigungen vergeben.",
     "showInactive": "Auch ausgetretene Personen anzeigen",
-    "hiddenCount": "({{hidden}} ausgeblendet)"
+    "hiddenCount": "({{hidden}} ausgeblendet)",
+    "tabMail": "Mails"
   },
   "events": {
     "emailSuggestPlaceholder": "Person suchen und hinzufügen …",
@@ -284,7 +285,11 @@
     "timeOfDayOptions": {
       "day": "Tagesveranstaltung",
       "evening": "Abendveranstaltung"
-    }
+    },
+    "confirmTitle": "Danke! Deine Eventanfrage ist eingegangen.",
+    "confirmText": "Jemand aus dem Team Experience Management meldet sich bei dir.",
+    "confirmHint": "Den Stand siehst du jederzeit hier unter „Meine Anfragen“.",
+    "confirmClose": "Ausblenden"
   },
   "participants": {
     "closeRegistration": "Anmeldung schließen",
@@ -633,5 +638,65 @@
       "open": "In Vorbereitung",
       "running": "In Umsetzung"
     }
+  },
+  "mail": {
+    "adminTitle": "Mailversand",
+    "adminIntro": "mEXP verschickt Bestätigungen (Eventanfrage, Anmeldung, Warteliste, Abmeldung, Nachrücken) und Nachrichten des Teams über ein Outlook-Postfach. Solange der Versand aus ist, werden Mails nur protokolliert.",
+    "setupLabel": "Einrichtung",
+    "setupDone": "eingerichtet",
+    "setupMissing": "noch nicht eingerichtet",
+    "sender": "Absender: {{sender}}",
+    "setupHint": "Die Microsoft-Anbindung fehlt noch (App-Registrierung mit Mail.Send und Absender-Postfach). Die IT-Anleitung liegt im Projekt unter docs/mail-integration.md. Bis dahin werden alle Mails nur protokolliert.",
+    "enabledLabel": "Mailversand aktiv",
+    "enabledOn": "– Mails werden verschickt",
+    "enabledOff": "– aus, Mails werden nur protokolliert",
+    "confirmEnable": "Mailversand einschalten? Ab jetzt bekommen Mitarbeitende echte Mails (Bestätigungen bei Anmeldungen und Anfragen).",
+    "domains": "Nur an Adressen von: {{domains}}",
+    "testButton": "Testmail an mich schicken",
+    "logTitle": "Protokoll (neueste zuerst)",
+    "logTitleEvent": "Mails zu diesem Event",
+    "logEmpty": "Noch keine Mails.",
+    "colDate": "Zeit",
+    "colKind": "Art",
+    "colTo": "An",
+    "colSubject": "Betreff",
+    "colStatus": "Status",
+    "kind": {
+      "test": "Testmail",
+      "request_received": "Anfrage eingegangen",
+      "registration_confirmed": "Anmeldebestätigung",
+      "registration_waitlisted": "Warteliste",
+      "registration_declined": "Nicht dabei",
+      "registration_withdrawn": "Abmeldung",
+      "waitlist_promoted": "Nachgerückt",
+      "event_message": "Nachricht vom Team"
+    },
+    "status": {
+      "queued": "wird gesendet",
+      "sent": "gesendet",
+      "failed": "Fehler",
+      "disabled": "nicht gesendet (Versand aus)",
+      "not_configured": "nicht gesendet (nicht eingerichtet)",
+      "no_recipients": "nicht gesendet (keine gültige Adresse)"
+    },
+    "eventTitle": "Mails an Teilnehmende",
+    "eventIntro": "Terminupdates, Reminder oder eigene Nachrichten an alle Angemeldeten schicken. Bestätigungen bei Anmeldung, Warteliste, Abmeldung und Nachrücken gehen automatisch raus.",
+    "compose": "Mail schreiben",
+    "notActive": "Der Mailversand ist noch nicht aktiv – Mails werden nur protokolliert, nicht verschickt.",
+    "sentCount": "{{count}} Mail(s) werden verschickt.",
+    "loggedCount": "{{count}} Mail(s) protokolliert (Versand noch nicht aktiv).",
+    "template": "Vorlage",
+    "tplUpdate": "Terminupdate",
+    "tplReminder": "Reminder",
+    "tplFree": "Eigene Nachricht",
+    "audience": "An",
+    "audienceRegistered": "Alle Angemeldeten",
+    "audienceWithWaitlist": "Angemeldete + Warteliste",
+    "subject": "Betreff",
+    "text": "Text",
+    "textHint": "Termin und Ort werden automatisch unter den Text gesetzt. Jede Person bekommt eine eigene Mail.",
+    "confirmSend": "Mail jetzt an alle ausgewählten Teilnehmenden schicken?",
+    "send": "Senden",
+    "sendLogged": "Protokollieren (Versand noch nicht aktiv)"
   }
 }

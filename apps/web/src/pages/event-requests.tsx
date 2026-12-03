@@ -161,7 +161,8 @@ export default function EventRequestsPage() {
   const [mailboxOwner, setMailboxOwner] = useState("");
   const [form, setForm] = useState(EMPTY_FORM);
   const [formError, setFormError] = useState<string | null>(null);
-  const [sent, setSent] = useState(false);
+  // Runde 8: zuletzt abgeschickte Anfrage für die Bestätigungsbox
+  const [sent, setSent] = useState<EventRequestDto | null>(null);
   const isTeamView = view === "inbox" || view === "assigned" || view === "allMailboxes";
 
   const requestUrl: Record<Exclude<View, "new">, string> = {
@@ -198,10 +199,11 @@ export default function EventRequestsPage() {
         method: "POST",
         body: JSON.stringify(input),
       }),
-    onSuccess: () => {
+    onSuccess: ({ request }) => {
       setForm(EMPTY_FORM);
       setFormError(null);
-      setSent(true);
+      setSent(request);
+      window.scrollTo({ top: 0, behavior: "smooth" });
       setView("mine");
       queryClient.invalidateQueries({ queryKey: ["event-requests"] });
     },
@@ -657,7 +659,33 @@ export default function EventRequestsPage() {
       {view !== "new" && (
         <section>
           {sent && view === "mine" && (
-            <div className="alert alert-success">{t("eventRequests.submitted")}</div>
+            <output className="card request-confirmation">
+              <div className="request-confirmation-icon" aria-hidden="true">
+                ✓
+              </div>
+              <div>
+                <h2 className="card-title" style={{ marginTop: 0 }}>
+                  {t("eventRequests.confirmTitle")}
+                </h2>
+                <p style={{ margin: "var(--space-2) 0" }}>{t("eventRequests.confirmText")}</p>
+                <p className="muted text-sm" style={{ margin: 0 }}>
+                  {sent.category}
+                  {sent.fixedDate
+                    ? ` · ${new Date(sent.fixedDate).toLocaleDateString(i18n.language === "de" ? "de-DE" : "en-GB")}`
+                    : ""}
+                  {" · "}
+                  {t("eventRequests.confirmHint")}
+                </p>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  style={{ marginTop: "var(--space-2)", marginLeft: -12 }}
+                  onClick={() => setSent(null)}
+                >
+                  {t("eventRequests.confirmClose")}
+                </button>
+              </div>
+            </output>
           )}
           {requestQuery.isLoading && <div className="card">{t("auth.loading")}</div>}
           {requestQuery.error instanceof Error && (

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { NavLink, Navigate, Route, Routes } from "react-router-dom";
 import { ImportPanel } from "../admin/import-panel";
+import { MailPanel } from "../admin/mail-panel";
 import { ADMIN_AREA_ROLES } from "../admin/role-order";
 import { ToolsPanel } from "../admin/tools-panel";
 import { UsersPanel } from "../admin/users-panel";
@@ -51,6 +52,11 @@ export default function AdminPage() {
             {t("admin.tabTools")}
           </NavLink>
         )}
+        {isAdmin && (
+          <NavLink to="/admin/mail" className={tabClass}>
+            {t("admin.tabMail")}
+          </NavLink>
+        )}
       </nav>
 
       <Routes>
@@ -59,6 +65,7 @@ export default function AdminPage() {
         {mayBlueprints && <Route path="blueprints" element={<BlueprintsPage />} />}
         {isAdmin && <Route path="import" element={<ImportPanel />} />}
         {isAdmin && <Route path="tools" element={<ToolsPanel />} />}
+        {isAdmin && <Route path="mail" element={<MailPanel />} />}
         <Route path="*" element={<Navigate to={isAdmin ? "users" : "blueprints"} replace />} />
       </Routes>
     </div>

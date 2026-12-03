@@ -4,6 +4,7 @@ import { getHubUser } from "@mexp/auth";
 import { Hono } from "hono";
 import { z } from "zod";
 import { persistentMap } from "../dev-persistence.js";
+import { mailRequestReceived } from "../mail/event-mails.js";
 import { mexpUserStore, requireMexpRole, resolveMexpRoles } from "./_user-resolution.js";
 
 const eventRequestStatusSchema = z.enum(["submitted", "in_review", "approved", "declined"]);
@@ -234,6 +235,16 @@ eventRequestRoutes.post("/", zValidator("json", createRequestSchema), (c) => {
     updatedAt: now,
   };
   eventRequestStore.set(request.id, request);
+  // Runde 8: Eingangsbestätigung an die anfragende Person
+  mailRequestReceived(
+    { email: user.email, name: user.name },
+    {
+      category: request.category,
+      fixedDate: request.fixedDate ?? null,
+      proposedDates: request.proposedDates ?? "",
+    },
+    user.id,
+  );
   return c.json({ request }, 201);
 });
 

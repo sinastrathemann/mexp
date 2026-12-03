@@ -114,7 +114,8 @@
     "noUsers": "No employees found.",
     "noUsersWithRoles": "No additional permissions have been assigned yet.",
     "showInactive": "Also show former employees",
-    "hiddenCount": "({{hidden}} hidden)"
+    "hiddenCount": "({{hidden}} hidden)",
+    "tabMail": "Email"
   },
   "events": {
     "emailSuggestPlaceholder": "Search and add a person …",
@@ -284,7 +285,11 @@
     "timeOfDayOptions": {
       "day": "Daytime event",
       "evening": "Evening event"
-    }
+    },
+    "confirmTitle": "Thank you! Your event request has been received.",
+    "confirmText": "Someone from the Experience Management team will get back to you.",
+    "confirmHint": "You can check the status anytime under “My requests”.",
+    "confirmClose": "Dismiss"
   },
   "participants": {
     "closeRegistration": "Close registration",
@@ -633,5 +638,65 @@
       "open": "In preparation",
       "running": "In progress"
     }
+  },
+  "mail": {
+    "adminTitle": "Email",
+    "adminIntro": "mEXP sends confirmations (event request, registration, waitlist, withdrawal, promotion) and team messages from an Outlook mailbox. While sending is off, emails are only logged.",
+    "setupLabel": "Setup",
+    "setupDone": "configured",
+    "setupMissing": "not configured yet",
+    "sender": "Sender: {{sender}}",
+    "setupHint": "The Microsoft connection is still missing (app registration with Mail.Send and a sender mailbox). See docs/mail-integration.md for IT. Until then all emails are only logged.",
+    "enabledLabel": "Sending active",
+    "enabledOn": "– emails are sent",
+    "enabledOff": "– off, emails are only logged",
+    "confirmEnable": "Turn on email sending? Employees will receive real emails from now on.",
+    "domains": "Only to addresses at: {{domains}}",
+    "testButton": "Send test email to me",
+    "logTitle": "Log (newest first)",
+    "logTitleEvent": "Emails for this event",
+    "logEmpty": "No emails yet.",
+    "colDate": "Time",
+    "colKind": "Type",
+    "colTo": "To",
+    "colSubject": "Subject",
+    "colStatus": "Status",
+    "kind": {
+      "test": "Test email",
+      "request_received": "Request received",
+      "registration_confirmed": "Registration confirmed",
+      "registration_waitlisted": "Waitlist",
+      "registration_declined": "Not attending",
+      "registration_withdrawn": "Withdrawal",
+      "waitlist_promoted": "Promoted",
+      "event_message": "Team message"
+    },
+    "status": {
+      "queued": "sending",
+      "sent": "sent",
+      "failed": "error",
+      "disabled": "not sent (sending off)",
+      "not_configured": "not sent (not configured)",
+      "no_recipients": "not sent (no valid address)"
+    },
+    "eventTitle": "Emails to participants",
+    "eventIntro": "Send date updates, reminders or your own messages to everyone registered. Confirmations for registration, waitlist, withdrawal and promotion are sent automatically.",
+    "compose": "Write email",
+    "notActive": "Email sending is not active yet – emails are only logged, not sent.",
+    "sentCount": "{{count}} email(s) are being sent.",
+    "loggedCount": "{{count}} email(s) logged (sending not active yet).",
+    "template": "Template",
+    "tplUpdate": "Date update",
+    "tplReminder": "Reminder",
+    "tplFree": "Own message",
+    "audience": "To",
+    "audienceRegistered": "Everyone registered",
+    "audienceWithWaitlist": "Registered + waitlist",
+    "subject": "Subject",
+    "text": "Text",
+    "textHint": "Date and location are added below the text automatically. Everyone gets their own email.",
+    "confirmSend": "Send this email to all selected participants now?",
+    "send": "Send",
+    "sendLogged": "Log (sending not active yet)"
   }
 }
