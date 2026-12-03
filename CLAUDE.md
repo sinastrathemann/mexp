@@ -2,6 +2,14 @@
 
 Interne HR-zentrierte Event-Plattform für mindsquare AG. Deckt den Lifecycle von internen Events (Schulungen, Workshops, Betriebsveranstaltungen) ab: Portfolio, Teilnehmerverwaltung, Budget/Tax, Dokumente, Check-in, Analytics. M365-first, Agent-Hub-Deployment, KI als späterer Zusatz.
 
+## ⚠️ Live-Daten (gilt für alle, die hier arbeiten)
+mEXP ist produktiv; alle Events, Anmeldungen, Anfragen und Projektpläne im Volume `appdata-mexp-data` sind echte Daten.
+- Bestehende Datensätze nie ändern, löschen, migrieren oder backfillen.
+- Neue Felder nur optional, beim Lesen mit Standardwert ergänzen, erst bei aktiver Änderung speichern.
+- Keine Testdaten in Live — getestet wird in der Hub-App „mEXP Test“ mit eigenem Volume.
+- Integrationen / technische Aufrufer (`AppHub.Service`): siehe `docs/integration-guide.md` — insbesondere: dort nie `resolveMexpRoles()` aufrufen (legt sonst automatisch einen Nutzer an).
+- Deploy: im Hub „Update prüfen“ **und** „Update anwenden“.
+
 ## Stack
 - TypeScript 5.x strict, ES Modules, Node.js 22
 - Monorepo: pnpm workspaces (`apps/*`, `packages/*`)
