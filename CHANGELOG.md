@@ -5,6 +5,8 @@ Alle nennenswerten Änderungen an mEXP. Format: [Keep a Changelog](https://keepa
 ## [Unreleased]
 
 ### Added
+- mEXP als App aufs iPhone: in Safari „Teilen → Zum Home-Bildschirm“ legt ein mEXP-Icon an, die App öffnet im Vollbild (Web-App-Manifest, Apple-Icons).
+- Handy-Ansicht: Kopfleiste mit Menü-Button statt Seitenleiste; Event-Seite mit umbrechenden Buttons und Feldnamen über den Werten; Eingabefelder ohne automatisches Hineinzoomen.
 - Eventanfrage: deutliche Bestätigung nach dem Absenden („Danke! … Jemand aus dem Team Experience Management meldet sich bei dir.“).
 - Mailversand über Microsoft 365 (Graph, festes Absender-Postfach): Eingangsbestätigung Eventanfrage, Anmelde-/Wartelisten-/„nicht dabei“-/Abmeldebestätigung, Nachrücken (mit Kalenderdatei), Team-Nachrichten an Teilnehmende (Vorlagen Terminupdate/Reminder). Standardmäßig aus; Admin-Reiter „Mails“ mit Einrichtungsstand, Schalter, Testmail und Protokoll. Einrichtung durch die IT: docs/mail-integration.md.
 - Event ohne Termin anlegen (z. B. während einer Terminumfrage): Datum leer lassen → „Termin offen“. Solche Events bleiben Entwurf, bis ein Termin eingetragen ist; keine Kalenderdatei; in der Eventliste ganz oben.

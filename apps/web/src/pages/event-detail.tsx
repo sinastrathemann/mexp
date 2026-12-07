@@ -295,13 +295,7 @@ export default function EventDetailPage() {
       )}
 
       <div className="card">
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "180px 1fr",
-            gap: "var(--space-3) var(--space-4)",
-          }}
-        >
+        <div className="event-fields">
           <div className="label" style={{ margin: 0 }}>
             {t("events.fieldStart")}
           </div>

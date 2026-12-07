@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>mEXP — mindsquare Experience Platform</title>
+    <!-- Als App auf dem Home-Bildschirm (iPhone). Manifest + Icons setzt src/pwa.ts. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="mEXP" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#ffffff" />
     <!--
       Pfad, den der SERVER für diesen Request gesehen hat. Der Agent Hub hängt die
       App unter /<slug>/ ein und strippt den Slug, bevor der Request den Container

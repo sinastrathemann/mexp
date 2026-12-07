@@ -278,32 +278,102 @@ hr {
   gap: var(--space-2);
 }
 
+.ms-sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.ms-sidebar-toggle {
+  display: none;
+}
+
+/* Handy (auch als App vom Home-Bildschirm): Seitenleiste wird zur Kopfleiste,
+   das Menü klappt per Button darunter auf. */
 @media (max-width: 768px) {
   .ms-app-layout {
-    grid-template-columns: 72px 1fr;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
   }
   .ms-sidebar {
-    padding: var(--space-4) var(--space-2);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: auto;
+    max-height: 100vh;
+    max-height: 100dvh;
+    padding: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border-default);
+    padding-top: env(safe-area-inset-top);
   }
-  .ms-sidebar-logo-sub,
-  .ms-sidebar-link span:not(.ms-sidebar-icon),
-  .ms-sidebar-user-name,
-  .ms-sidebar-actions .btn-outline {
-    display: none;
+  .ms-sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
   }
   .ms-sidebar-logo {
+    padding: 0;
+    margin: 0;
+    border-bottom: none;
+  }
+  .ms-sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    padding: 0 0 var(--space-4);
+    width: 44px;
+    height: 44px;
+    margin-right: calc(-1 * var(--space-2));
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-md);
+    font-size: 22px;
+    line-height: 1;
+    color: var(--fg-strong);
+    cursor: pointer;
+  }
+  .ms-sidebar-menu {
+    display: none;
+    padding: 0 var(--space-4) var(--space-4);
+    overflow-y: auto;
+  }
+  .ms-sidebar--open .ms-sidebar-menu {
+    display: flex;
   }
   .ms-sidebar-link {
-    justify-content: center;
-    padding: 10px;
+    padding: 12px var(--space-3);
   }
-  .ms-sidebar-user {
-    justify-content: center;
+  /* iOS zoomt in Eingabefelder unter 16px hinein – auf dem Handy daher 16px. */
+  input,
+  select,
+  textarea,
+  .input {
+    font-size: 16px;
   }
-  .ms-sidebar-actions {
-    justify-content: center;
+}
+
+/* Feldliste auf der Event-Seite (Beginn, Ende, Ort, …) */
+.event-fields {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: var(--space-3) var(--space-4);
+}
+
+@media (max-width: 768px) {
+  /* Titel und Aktions-Buttons untereinander statt nebeneinander */
+  .page-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  /* Feldname über dem Wert, damit lange Beschreibungen die volle Breite haben */
+  .event-fields {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-1);
+  }
+  .event-fields > .label:not(:first-child) {
+    margin-top: var(--space-3) !important;
   }
 }
 
