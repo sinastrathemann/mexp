@@ -120,6 +120,27 @@ Notausgang überstimmt das Entziehen stillschweigend.
 | Integrationsfehler | > 10 / h | M365-Status + Token-Ablauf |
 
 ## Backups
+
+**Ist-Stand:** Alle Daten liegen als Dateien im Hub-Volume (`/app/data`), der Hub sichert es nicht.
+Sicherung daher über die App selbst: *Verwaltung → Sicherung*.
+
+- **Herunterladen** (Admin): eine Datei `mexp-sicherung-<Zeit>.json.gz` mit allen Dateien des
+  Datenordners inkl. Dokumente, je mit SHA-256-Prüfsumme. Enthält personenbezogene Daten → nur
+  geschützt ablegen (SharePoint, eingeschränkter Zugriff), nie per Mail/Chat.
+- **Einspielen** (Admin): nur in eine App **ohne Events und Anfragen** (sonst 409). Die Sicherung
+  wird nach `/app/data/.restore-pending/` vorgemerkt und erst beim **nächsten Neustart** eingesetzt
+  (`restore-on-start.ts`, vor dem Laden der Stores). Bisherige Dateien wandern nach
+  `/app/data/.pre-restore-<Zeit>/`, gelöscht wird nichts.
+
+**Umzug in einen anderen Hub (z. B. Sandbox → Internal Hub):**
+1. Image mit dieser Funktion in alter und neuer App ausrollen.
+2. Neue App anlegen (gleiche Env-Variablen, Container-Härtung „Benutzer überschreiben“ = `1000:1000`,
+   erster Deploy über *Weitere Aktionen → Image neu aus der Registry holen*).
+3. Pause ankündigen, alte App: Sicherung herunterladen.
+4. Neue App: Sicherung einspielen → *App stoppen* → *App starten* → Event-Zahl vergleichen.
+5. Adressen umstellen (`MEXP_PUBLIC_URL`, Links, Home-Bildschirm-App). Alte App nur stoppen, nicht löschen.
+
+Ziel-Architektur (noch nicht umgesetzt):
 - **Postgres**: täglich via `pg_dump` → Hetzner Object Storage, 30 Tage Retention
 - **Dokumente**: SharePoint (Microsoft Backup-Policy), bei S3-Fallback: S3 Versioning
 

@@ -115,7 +115,8 @@
     "noUsersWithRoles": "No additional permissions have been assigned yet.",
     "showInactive": "Also show former employees",
     "hiddenCount": "({{hidden}} hidden)",
-    "tabMail": "Email"
+    "tabMail": "Email",
+    "tabBackup": "Backup"
   },
   "events": {
     "emailSuggestPlaceholder": "Search and add a person …",
@@ -698,5 +699,19 @@
     "confirmSend": "Send this email to all selected participants now?",
     "send": "Send",
     "sendLogged": "Log (sending not active yet)"
+  },
+  "backup": {
+    "downloadTitle": "Download backup",
+    "downloadIntro": "Downloads all mEXP data as one file: events, registrations, users and roles, project plans, content plan, budget and uploaded documents. Nothing is changed.",
+    "currentData": "Currently: {{events}} events, {{requests}} event requests.",
+    "downloadButton": "Download backup",
+    "downloadHint": "The file contains personal data. Store it only in a protected place (e.g. SharePoint with restricted access), never send it by email or chat.",
+    "restoreTitle": "Restore backup",
+    "restoreIntro": "For moving to a new, empty mEXP app. The backup is staged and applied on the next app restart. Restart the app in the hub afterwards.",
+    "notEmpty": "This app already has events or requests. A backup can only be restored into an empty app so that no data is overwritten.",
+    "pending": "Backup staged ({{files}} files, created {{created}}). Now restart the app in the hub (stop app, then start app). The data will be there afterwards.",
+    "confirmRestore": "Restore this backup into this app? It will be applied on the next app restart.",
+    "restoreButton": "Restore backup",
+    "restoring": "Checking …"
   }
 }

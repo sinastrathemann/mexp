@@ -1,4 +1,5 @@
 import "./bootstrap.js";
+import "./restore-on-start.js";
 
 import { resolve } from "node:path";
 import { serve } from "@hono/node-server";
@@ -7,6 +8,7 @@ import { rootLogger } from "@mexp/shared";
 import { Hono } from "hono";
 import { env } from "./deps.js";
 import { errorHandler } from "./error-handler.js";
+import { adminBackupRoutes } from "./routes/admin-backup.js";
 import { adminMailRoutes } from "./routes/admin-mail.js";
 import { adminPersonioRoutes } from "./routes/admin-personio.js";
 import { adminSharepointRoutes } from "./routes/admin-sharepoint.js";
@@ -73,6 +75,7 @@ app.route("/api/admin/users", adminUsersImportRoutes);
 app.route("/api/admin/personio", adminPersonioRoutes);
 app.route("/api/admin/sharepoint", adminSharepointRoutes);
 app.route("/api/admin/mail", adminMailRoutes);
+app.route("/api/admin/backup", adminBackupRoutes);
 app.route("/api/events", eventRoutes);
 app.route("/api/event-requests", eventRequestRoutes);
 app.route("/api/dashboard", dashboardRoutes);

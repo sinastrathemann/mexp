@@ -115,7 +115,8 @@
     "noUsersWithRoles": "Noch keine zusätzlichen Berechtigungen vergeben.",
     "showInactive": "Auch ausgetretene Personen anzeigen",
     "hiddenCount": "({{hidden}} ausgeblendet)",
-    "tabMail": "Mails"
+    "tabMail": "Mails",
+    "tabBackup": "Sicherung"
   },
   "events": {
     "emailSuggestPlaceholder": "Person suchen und hinzufügen …",
@@ -698,5 +699,19 @@
     "confirmSend": "Mail jetzt an alle ausgewählten Teilnehmenden schicken?",
     "send": "Senden",
     "sendLogged": "Protokollieren (Versand noch nicht aktiv)"
+  },
+  "backup": {
+    "downloadTitle": "Sicherung herunterladen",
+    "downloadIntro": "Lädt alle Daten von mEXP als eine Datei herunter: Events, Anmeldungen, Nutzer und Rollen, Projektpläne, Contentplan, Budget und hochgeladene Dokumente. An den Daten ändert sich dabei nichts.",
+    "currentData": "Aktuell: {{events}} Events, {{requests}} Event-Anfragen.",
+    "downloadButton": "Sicherung herunterladen",
+    "downloadHint": "Die Datei enthält personenbezogene Daten. Bitte nur an einem geschützten Ort ablegen (z. B. SharePoint mit eingeschränktem Zugriff), nie per Mail oder Chat verschicken.",
+    "restoreTitle": "Sicherung einspielen",
+    "restoreIntro": "Für den Umzug in eine neue, leere mEXP-App. Die Sicherung wird vorgemerkt und beim nächsten Neustart der App eingesetzt. Danach die App im Hub neu starten.",
+    "notEmpty": "In dieser App gibt es schon Events oder Anfragen. Eine Sicherung lässt sich nur in eine leere App einspielen, damit keine Daten überschrieben werden.",
+    "pending": "Sicherung vorgemerkt ({{files}} Dateien, erstellt am {{created}}). Jetzt die App im Hub neu starten (App stoppen, dann App starten). Danach sind die Daten da.",
+    "confirmRestore": "Sicherung in diese App einspielen? Sie wird beim nächsten Neustart der App eingesetzt.",
+    "restoreButton": "Sicherung einspielen",
+    "restoring": "Wird geprüft …"
   }
 }
