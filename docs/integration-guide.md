@@ -76,7 +76,7 @@ Neue Routen brauchen Tests in `apps/api/tests/` (Vitest). Gute Vorlage: `apps/ap
 
 ## 5. Arbeiten und Deployen
 
-- Repo kanonisch auf mindCode (`sina.strathemann/mexp`), GitHub nur Spiegel.
+- Repo nur auf mindCode (`sina.strathemann/mexp`), GitHub wird nicht mehr genutzt.
 - Vor jedem Push: `pnpm typecheck`, `pnpm test`, geänderte Dateien mit
   `npx biome format --write <dateien>` formatieren. Lokal meldet `pnpm lint` wegen CRLF viel Rauschen,
   die CI (LF) bricht aber bei echten Formatfehlern ab.

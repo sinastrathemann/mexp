@@ -21,7 +21,7 @@ mEXP ist produktiv; alle Events, Anmeldungen, Anfragen und Projektpläne im Volu
 ## Deployment
 - **Target**: mindsquare Agent Hub (Managed) — hosted at `https://<hub-domain>/mexp/`
 - **Container**: `mindcode.mindsquare.de/sina.strathemann/mexp:latest` — der Hub zieht von mindcode, nicht von GHCR. Image wird **lokal** gebaut und gepusht (Runbook § Deploy); der mindcode-Runner kann keine Container bauen.
-- **Repo**: kanonisch auf mindCode (`mindcode.mindsquare.de/sina.strathemann/mexp`); GitHub ist nur noch Spiegel.
+- **Repo**: nur auf mindCode (`mindcode.mindsquare.de/sina.strathemann/mexp`) (GitHub-Repo stillgelegt 12/2026, keine Spiegelung, keine GitHub-CI).
 - **Auth**: SSO via Hub → Identity in `X-MSQ-*`-Headern; kein eigenes Login-Form
 - **State**: Docker-Volume `appdata-mexp-data` → `/app/data`
 - **Local Dev**: `AUTH_MODE=dev-bypass` mit User aus `config/dev-user.yaml`

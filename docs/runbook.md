@@ -67,13 +67,16 @@ Konfiguration aus der Anleitung (Lauf #78, Abbruch nach 5s):
 | Docker-API auf keiner Adresse des Job-Netzes erreichbar | #74, #76 |
 
 `ci.yml` läuft auf mindcode normal (Build, Typecheck, Lint, Test) — nur der
-Container-Build nicht. Sobald der Runner Docker bereitstellt, kann
-`.forgejo/workflows/publish-container.yml` wieder aktiviert werden; die Datei
-ist vorhanden.
+Container-Build nicht. Der frühere Workflow `publish-container.yml` ist seit
+12/2026 entfernt: Er schlug bei jedem Push fehl und belegte nur Plätze in der
+gemeinsamen Runner-Warteschlange. Sobald der Runner Docker bereitstellt, lässt
+er sich aus der Git-Historie wiederherstellen.
 
-**Manueller Trigger auf GitHub** existiert weiterhin (`Actions → Publish
-Container → Run workflow`), solange das GitHub-Repo besteht. Es publiziert in
-beide Registries.
+Das lokale Bauen hat einen Nebeneffekt: mEXP-Updates stehen nie in der
+Runner-Warteschlange. Das Image liegt direkt nach `docker push` in der Registry.
+
+GitHub wird seit 12/2026 nicht mehr genutzt (keine Spiegelung, keine
+GitHub-Actions); das Repo dort ist nur noch archiviert.
 
 ## Ersten Admin einrichten
 
